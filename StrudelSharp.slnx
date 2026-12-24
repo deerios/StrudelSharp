@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StrudelSharp.PlaybackExample/StrudelSharp.PlaybackExample.csproj" />
+    <Project Path="src/StrudelSharp.Sounds.DrumKit/StrudelSharp.Sounds.DrumKit.csproj" />
+    <Project Path="src/StrudelSharp.Sounds.GeneralMidi/StrudelSharp.Sounds.GeneralMidi.csproj" />
+    <Project Path="src/StrudelSharp.Sounds.Mridangam/StrudelSharp.Sounds.Mridangam.csproj" />
+    <Project Path="src/StrudelSharp.Sounds.Piano/StrudelSharp.Sounds.Piano.csproj" />
+    <Project Path="src/StrudelSharp/StrudelSharp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StrudelSharp.Tests/StrudelSharp.Tests.csproj" />
+  </Folder>
+</Solution>

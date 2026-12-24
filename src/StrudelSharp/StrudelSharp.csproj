@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- members and parameters whose name says it all have no documentation -->
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>StrudelSharp</PackageId>
+    <!-- not Version, so that a release can set it without changing the version of the StrudelSharp.Sounds packages -->
+    <StrudelSharpVersion Condition="'$(StrudelSharpVersion)' == ''">0.1.0</StrudelSharpVersion>
+    <Version>$(StrudelSharpVersion)</Version>
+    <Authors>deerios</Authors>
+    <Description>The Strudel live coding language for .NET: write musical patterns in C# and turn them into sound. A managed port of the pattern functions, mini-notation, synthesizers and effects.</Description>
+    <PackageTags>strudel;tidalcycles;music;audio;synthesizer;live-coding;algorithmic-music;patterns</PackageTags>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/deerios/StrudelSharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/deerios/StrudelSharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md;../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" Visible="false" />
+    <EmbeddedResource Include="Data/*.json" LogicalName="%(Filename)%(Extension)" />
+    <!-- Managed decoders for the mp3 and ogg files in Strudel's sound banks -->
+    <PackageReference Include="NLayer" Version="3.1.1" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="StrudelSharp.Tests" />
+  </ItemGroup>
+</Project>

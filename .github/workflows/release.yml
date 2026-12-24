@@ -1,0 +1,38 @@
+name: Release
+
+# Publishes to NuGet when a tag like v0.1.0 is pushed. There is no API key: nuget.org trusts this workflow through a
+# Trusted Publishing policy, which names the repository and this file (release.yml).
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to create the GitHub release
+      id-token: write # to prove to nuget.org which workflow this is
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      # sets the version of StrudelSharp only; the StrudelSharp.Sounds packages have their own
+      - run: dotnet pack -c Release -o artifacts -p:StrudelSharpVersion="${GITHUB_REF_NAME#v}"
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: deerios # the name of the nuget.org profile
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+      - run: gh release create "$GITHUB_REF_NAME" "artifacts/StrudelSharp.${GITHUB_REF_NAME#v}.nupkg" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

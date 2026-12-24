@@ -1,0 +1,22 @@
+<Project>
+  <!-- Shared by the StrudelSharp.Sounds packages, which embed the files in their Sounds folder -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Authors>deerios</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/deerios/StrudelSharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/deerios/StrudelSharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <!-- the names have forward slashes on Windows too, as in strudel.json -->
+    <EmbeddedResource Include="Sounds/**" LogicalName="$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename)%(Extension)" WithCulture="false" />
+    <ProjectReference Include="../StrudelSharp/StrudelSharp.csproj" />
+  </ItemGroup>
+</Project>

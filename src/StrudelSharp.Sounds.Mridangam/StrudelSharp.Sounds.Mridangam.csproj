@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Sounds.props" />
+  <PropertyGroup>
+    <!-- raise this when the package changes: a release skips versions that NuGet already has -->
+    <Version>0.1.0</Version>
+    <Description>Recordings of a mridangam, a South Indian drum, for StrudelSharp.</Description>
+    <PackageTags>strudel;music;audio;samples;mridangam;percussion</PackageTags>
+    <PackageLicenseExpression>AGPL-3.0-or-later AND CC-BY-SA-4.0</PackageLicenseExpression>
+  </PropertyGroup>
+</Project>
