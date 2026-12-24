@@ -1,0 +1,6 @@
+The recordings in this package are from the Salamander Grand Piano V3 by Alexander Holm
+(https://archive.org/details/SalamanderGrandPianoV3), licensed under the
+Creative Commons Attribution 3.0 license: https://creativecommons.org/licenses/by/3.0/legalcode
+
+The code in this package is part of StrudelSharp (https://github.com/deerios/StrudelSharp), licensed under the
+GNU Affero General Public License, version 3 or later: https://www.gnu.org/licenses/agpl-3.0.html

@@ -5,6 +5,10 @@
     <Version>0.1.0</Version>
     <Description>A grand piano for StrudelSharp: the Salamander Grand Piano recordings that Strudel uses.</Description>
     <PackageTags>strudel;music;audio;samples;piano</PackageTags>
-    <PackageLicenseExpression>AGPL-3.0-or-later AND CC-BY-3.0</PackageLicenseExpression>
+    <!-- a file, because NuGet does not accept CC-BY-3.0 in a license expression -->
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="LICENSE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
 </Project>
